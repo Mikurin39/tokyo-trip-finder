@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tokyo Trip Finder | Personalized Tokyo Itinerary & 33 Best Spots for Travelers</title>
+<meta name="description" content="Free 60-second quiz that matches you with Tokyo's best attractions — Sensō-ji, Shibuya Sky, teamLab, Tsukiji & more — then builds your day-by-day Tokyo itinerary with transit times.">
+<link rel="canonical" href="https://mikurin39.github.io/tokyo-trip-finder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tokyo Trip Finder">
+<meta property="og:title" content="Tokyo Trip Finder — Your Perfect Tokyo in 60 Seconds">
+<meta property="og:description" content="Take the free quiz: get personalized Tokyo spots and a day-by-day itinerary with transit times, opening hours and insider tips.">
+<meta property="og:url" content="https://mikurin39.github.io/tokyo-trip-finder/">
+<meta property="og:image" content="https://mikurin39.github.io/tokyo-trip-finder/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tokyo Trip Finder — Your Perfect Tokyo in 60 Seconds">
+<meta name="twitter:description" content="Free quiz → personalized Tokyo spots → day-by-day itinerary. Made for international travelers.">
+<meta name="twitter:image" content="https://mikurin39.github.io/tokyo-trip-finder/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Tokyo Trip Finder",
+  "url": "https://mikurin39.github.io/tokyo-trip-finder/",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "A free 60-second quiz that matches international travelers with Tokyo's best attractions and builds a personalized day-by-day itinerary with transit times, opening hours and insider tips."
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗼</text></svg>">
+<style>
+  :root{
+    --accent:#FF5233;
+    --accent-dark:#E5401F;
+    --accent-soft:#FFF0EB;
+    --ink:#1B1B1F;
+    --sub:#7A7580;
+    --bg:#FAF7F2;
+    --card:#FFFFFF;
+    --line:#EBE6DE;
+    --good:#0E9F6E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:#EFE9E0;
+    color:var(--ink);
+    line-height:1.5;
+  }
+  #app{
+    max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);
+    box-shadow:0 0 60px rgba(0,0,0,.08);position:relative;overflow-x:hidden;
+    display:flex;flex-direction:column;
+  }
+  .screen{display:none;flex:1;flex-direction:column;animation:rise .4s cubic-bezier(.2,.8,.3,1)}
+  .screen.active{display:flex}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;gap:12px;padding:16px 20px 4px}
+  .backbtn{
+    width:38px;height:38px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+    font-size:17px;color:var(--ink);cursor:pointer;flex:none;display:grid;place-items:center;
+  }
+  .backbtn:active{transform:scale(.94)}
+  .progress{flex:1;display:flex;gap:6px}
+  .progress span{flex:1;height:5px;border-radius:99px;background:#E7E1D8;transition:background .3s}
+  .progress span.on{background:var(--accent)}
+  .stepnum{font-size:12px;font-weight:700;color:var(--sub);flex:none}
+
+  /* ---------- generic ---------- */
+  .content{padding:8px 20px 40px;flex:1;display:flex;flex-direction:column}
+  h1{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .qtitle{font-size:23px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-top:22px}
+  .qsub{font-size:14px;color:var(--sub);text-align:center;margin-top:8px}
+  .btn{
+    display:block;width:100%;padding:17px;border:none;border-radius:16px;cursor:pointer;
+    background:linear-gradient(135deg,#FF6A3D,#F43F1E);color:#fff;font-size:16.5px;font-weight:800;
+    box-shadow:0 10px 26px rgba(244,63,30,.28);letter-spacing:.01em;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{background:#DDD6CC;box-shadow:none;color:#fff;cursor:default}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none;font-weight:700}
+  .linkbtn{background:none;border:none;color:var(--sub);font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- welcome ---------- */
+  #welcome .content{justify-content:center;text-align:center;padding-top:40px}
+  .hero-art{position:relative;height:210px;margin:0 auto 10px;width:100%}
+  .hero-tower{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font-size:78px;
+    background:radial-gradient(circle at 35% 30%,#FFE3D2,#FFC7AC);
+    box-shadow:0 18px 44px rgba(255,122,69,.35);
+  }
+  .fl{position:absolute;font-size:30px;opacity:.85;animation:floaty 4.5s ease-in-out infinite}
+  .brand{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--accent);margin-bottom:12px}
+  .welcome-sub{font-size:15px;color:var(--sub);margin:14px 10px 26px}
+  .featrow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .feat{font-size:12px;font-weight:700;color:#8A6A55;background:#F4EDE3;border-radius:99px;padding:7px 12px}
+
+  /* ---------- option cards (age / companion / days) ---------- */
+  .optgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+  .optcard{
+    background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px 12px;cursor:pointer;
+    text-align:center;transition:all .15s;position:relative;
+  }
+  .optcard .oemo{font-size:34px;display:block;margin-bottom:8px}
+  .optcard .olab{font-size:15px;font-weight:800}
+  .optcard .osub{font-size:11.5px;color:var(--sub);margin-top:2px}
+  .optcard:active{transform:scale(.96)}
+  .optcard.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 6px 18px rgba(244,63,30,.14)}
+  .optcard.sel .olab{color:var(--accent-dark)}
+  .optcard .tag{position:absolute;top:-9px;right:10px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:3px 8px}
+
+  /* ---------- interest chips ---------- */
+  .chipwrap{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;margin-top:28px}
+  .chip{
+    position:relative;border:1.5px solid #E5E0D7;background:#fff;border-radius:999px;
+    padding:12px 18px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;
+    transition:all .15s;font-family:inherit;
+  }
+  .chip:active{transform:scale(.95)}
+  .chip.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+  .chip .badge{
+    position:absolute;top:-9px;right:-6px;width:23px;height:23px;border-radius:50%;
+    background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;
+    display:grid;place-items:center;animation:pop .3s cubic-bezier(.2,.8,.3,1.4);
+    box-shadow:0 3px 8px rgba(244,63,30,.4);
+  }
+  .chiparea.shake{animation:shake .3s}
+  .maxnote{text-align:center;font-size:12.5px;color:var(--accent-dark);font-weight:700;height:18px;margin-top:14px;opacity:0;transition:opacity .2s}
+  .maxnote.show{opacity:1}
+  .stickybottom{
+    position:sticky;bottom:0;margin-top:auto;padding:14px 0 22px;
+    background:linear-gradient(to top,var(--bg) 65%,transparent);
+  }
+
+  /* ---------- results ---------- */
+  .persona{
+    border-radius:22px;padding:24px 20px;color:#fff;margin-top:16px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#FF6A3D,#E5341E 60%,#C22A17);
+    box-shadow:0 14px 34px rgba(229,52,30,.3);
+  }
+  .persona::after{content:"⛩️";position:absolute;right:-14px;bottom:-22px;font-size:110px;opacity:.16;transform:rotate(-8deg)}
+  .persona .plabel{font-size:11.5px;font-weight:800;letter-spacing:.16em;opacity:.85}
+  .persona .pname{font-size:25px;font-weight:800;letter-spacing:-.01em;margin:6px 0 8px}
+  .persona .pdesc{font-size:13.5px;opacity:.93;max-width:92%}
+  .picksrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .pickchip{font-size:11.5px;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 10px;backdrop-filter:blur(2px)}
+  .seche{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:28px 0 4px}
+  .sechesub{font-size:13px;color:var(--sub);margin-bottom:14px}
+  .spotcard{
+    background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;
+    cursor:pointer;transition:border-color .15s;
+  }
+  .spotcard:active{border-color:#D8D2C7}
+  .photobox{position:relative;height:152px;border-radius:14px;overflow:hidden;margin-bottom:12px;display:grid;place-items:center;font-size:46px}
+  .photobox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .photobox .rk{position:absolute;top:10px;left:10px;min-width:26px;height:26px;padding:0 8px;border-radius:99px;background:rgba(20,20,24,.78);color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center;z-index:2}
+  .photobox .rk.gold{background:linear-gradient(135deg,#FFC93C,#E8A200);color:#5C3D00}
+  .photobox .matchpill{position:absolute;top:10px;right:10px;z-index:2;background:rgba(255,255,255,.94)}
+  .spotmain{display:flex;gap:12px;align-items:center}
+  .spottile{
+    width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:30px;flex:none;
+    position:relative;
+  }
+  .spottile .rk{
+    position:absolute;top:-7px;left:-7px;min-width:22px;height:22px;padding:0 4px;border-radius:99px;
+    background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;
+  }
+  .spottile .rk.gold{background:linear-gradient(135deg,#FFC93C,#E8A200);color:#5C3D00}
+  .spotinfo{flex:1;min-width:0}
+  .spotname{font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+  .spotmeta{font-size:12px;color:var(--sub);margin-top:3px}
+  .matchpill{flex:none;align-self:flex-start;background:var(--accent-soft);color:var(--accent-dark);font-size:12px;font-weight:800;border-radius:99px;padding:5px 10px}
+  .matchpill.pop{background:#EEF7F1;color:var(--good)}
+  .spotdetail{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+  .spotcard.open .spotdetail{display:block}
+  .spotdesc{font-size:13.5px;color:#3F3B44}
+  .tipbox{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:12.5px;color:#5C5762;margin-top:10px}
+  .tinytags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .ttag{font-size:11px;font-weight:700;color:#8A6A55;background:#F4EDE3;border-radius:99px;padding:4px 9px}
+  .chev{flex:none;color:#C9C3B9;font-size:13px;transition:transform .2s;margin-left:2px}
+  .spotcard.open .chev{transform:rotate(180deg)}
+  .morenote{text-align:center;font-size:12.5px;color:var(--sub);margin:6px 0 10px}
+
+  /* ---------- itinerary ---------- */
+  .itin-head{margin-top:16px}
+  .itin-head .days{font-size:13px;font-weight:800;color:var(--accent-dark);letter-spacing:.12em}
+  .daycard{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px 16px;margin-bottom:14px}
+  .dayhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .daypill{background:var(--accent);color:#fff;font-size:12px;font-weight:800;border-radius:99px;padding:5px 11px;flex:none}
+  .daytitle{font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .tl{position:relative;padding-left:6px}
+  .tlrow{display:flex;gap:12px;position:relative;padding-bottom:16px}
+  .tlrow:last-of-type{padding-bottom:4px}
+  .tlrow::before{content:"";position:absolute;left:5px;top:16px;bottom:-2px;width:2px;background:#F0EBE2}
+  .tlrow:last-of-type::before{display:none}
+  .tldot{width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid #FFD9CB;flex:none;margin-top:4px;position:relative;z-index:1}
+  .tltime{font-size:12px;font-weight:800;color:var(--accent-dark);width:44px;flex:none;margin-top:1px}
+  .tlbody{flex:1;min-width:0;display:flex;gap:10px}
+  .tlthumb{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;margin-top:2px}
+  .tltext{flex:1;min-width:0}
+  .tlname{font-size:14.5px;font-weight:800;line-height:1.3}
+  .tlplan{font-size:12.5px;color:var(--sub);margin-top:2px}
+  /* transit chips between stops */
+  .tlgap{position:relative;padding:2px 0 14px 62px}
+  .tlgap::before{content:"";position:absolute;left:5px;top:-8px;bottom:0;width:2px;background:#F0EBE2}
+  .transpill{font-size:11px;font-weight:800;color:#8A6A55;background:#F4EDE3;border-radius:99px;padding:4px 11px}
+  /* spot info details */
+  .infogrid{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+  .inforow{font-size:12.5px;color:#5C5762;display:flex;gap:8px;line-height:1.5}
+  .inforow .ic{flex:none}
+  .inforow b{color:var(--ink)}
+  .inforow a{color:var(--accent-dark);font-weight:700}
+  .mapsbtn{display:block;text-align:center;margin-top:12px;padding:12px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-size:13.5px;font-weight:800;color:#1A73E8;text-decoration:none}
+  .mapsbtn:active{transform:scale(.98)}
+  /* spot modal (from itinerary) */
+  .modal{position:fixed;inset:0;background:rgba(24,20,16,.55);display:none;place-items:center;z-index:60;padding:18px}
+  .modal.open{display:grid}
+  .modalcard{position:relative;background:var(--bg);border-radius:22px;max-width:440px;width:100%;max-height:86dvh;overflow-y:auto;padding:16px;animation:rise .3s cubic-bezier(.2,.8,.3,1)}
+  .modalclose{position:sticky;top:0;float:right;width:34px;height:34px;border-radius:50%;border:none;background:rgba(20,20,24,.65);color:#fff;font-size:15px;font-weight:800;cursor:pointer;z-index:5;margin-bottom:-34px}
+  /* itinerary slideshow */
+  .slideshow{position:relative;height:200px;border-radius:18px;overflow:hidden;margin-top:16px;background:#E8E2D8}
+  .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+  .slide.on{opacity:1}
+  .slideshade{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,rgba(0,0,0,.55));z-index:2}
+  .slidecap{position:absolute;left:14px;bottom:10px;z-index:3;color:#fff;font-weight:800;font-size:13.5px;text-shadow:0 1px 6px rgba(0,0,0,.6);max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .slidedots{position:absolute;right:12px;bottom:15px;z-index:3;display:flex;gap:5px}
+  .slidedots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}
+  .slidedots span.on{background:#fff}
+  .tlbody{cursor:pointer}
+  .tlmore{color:#C9C3B9;font-weight:800;align-self:center;flex:none;font-size:16px}
+  /* crawlable spot directory on welcome screen */
+  .seodir{padding:8px 20px 44px;border-top:1px solid var(--line)}
+  .seodir h2{font-size:17px;font-weight:800;letter-spacing:-.01em;margin:20px 0 8px}
+  .seodir .seointro{font-size:12.5px;color:var(--sub);line-height:1.65;margin-bottom:14px}
+  .seodir h3{font-size:13.5px;font-weight:800;margin:13px 0 2px}
+  .seodir h3 .area{color:var(--accent-dark);font-weight:700;font-size:11.5px;margin-left:6px}
+  .seodir p{font-size:12.5px;color:#5C5762;line-height:1.6;margin:0}
+  .credits{margin-top:16px;font-size:11px;color:#A9A39A}
+  .credits summary{cursor:pointer;font-weight:700}
+  .creditbody{margin-top:8px;line-height:1.9}
+  .creditbody a{color:#8A6A55}
+  .endnote{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:12.5px;color:#5C5762;margin-top:10px}
+  .itin-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .disclaimer{font-size:11px;color:#A9A39A;text-align:center;margin-top:22px;line-height:1.6}
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(80px);
+    background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;border-radius:99px;
+    padding:11px 20px;transition:transform .3s;z-index:50;white-space:nowrap;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  @media print{
+    body{background:#fff}
+    #app{box-shadow:none;max-width:100%}
+    .topbar,.itin-actions,.stickybottom,.linkbtn,.disclaimer,.slideshow,.modal{display:none!important}
+    .daycard{break-inside:avoid;border-color:#ccc}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ WELCOME ============ -->
+  <section class="screen active" id="welcome">
+    <div class="content">
+      <div class="hero-art">
+        <span class="fl" style="left:8%;top:6%;animation-delay:0s">⛩️</span>
+        <span class="fl" style="right:10%;top:2%;animation-delay:1.2s">🍣</span>
+        <span class="fl" style="left:4%;bottom:8%;animation-delay:.6s">🌸</span>
+        <span class="fl" style="right:6%;bottom:14%;animation-delay:1.8s">🏮</span>
+        <span class="fl" style="right:32%;bottom:-4%;animation-delay:2.4s;font-size:24px">🎏</span>
+        <div class="hero-tower">🗼</div>
+      </div>
+      <div class="brand">TOKYO TRIP FINDER</div>
+      <h1>Discover <em style="font-style:normal;color:var(--accent)">Your</em> Tokyo</h1>
+      <p class="welcome-sub">Answer 3 quick questions and get a personalized list of Tokyo's best spots — plus a day-by-day itinerary built just for you.</p>
+      <div class="featrow">
+        <span class="feat">🎯 Personalized picks</span>
+        <span class="feat">🗓️ Day-by-day plan</span>
+        <span class="feat">⏱️ 60 seconds</span>
+      </div>
+      <button class="btn" onclick="go('q-age')">Start the Quiz →</button>
+      <p style="font-size:11.5px;color:#A9A39A;margin-top:14px">Free · No sign-up · 33 spots loved by international travelers</p>
+    </div>
+    <section class="seodir">
+      <h2>The 33 Tokyo spots inside this finder</h2>
+      <p class="seointro">Every recommendation is hand-picked for international visitors — from classics like Sensō-ji Temple, Shibuya Crossing and Meiji Jingu to 2024-era openings like teamLab Borderless at Azabudai Hills, SHIBUYA SKY, the Warner Bros. Studio Tour (Harry Potter) and the Senkyaku Banrai onsen village at Toyosu — plus day trips to Hakone, Kamakura, Nikkō and Mt. Fuji. Take the quiz above to see which ones match your travel style, then get a day-by-day itinerary with train times, opening hours and insider tips.</p>
+      <div id="spotdir"></div>
+    </section>
+  </section>
+
+  <!-- ============ Q1 AGE ============ -->
+  <section class="screen" id="q-age">
+    <div class="topbar">
+      <button class="backbtn" onclick="go('welcome')">←</button>
+      <div class="progress"><span class="on"></span><span></span><span></span></div>
+      <div class="stepnum">1/3</div>
+    </div>
+    <div class="content">
+      <h2 class="qtitle">How old are you?</h2>
+      <p class="qsub">We'll tune the vibe of your recommendations</p>
+      <div class="optgrid" id="agegrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ Q2 COMPANIONS ============ -->
+  <section class="screen" id="q-comp">
+    <div class="topbar">
+      <button class="backbtn" onclick="go('q-age')">←</button>
+      <div class="progress"><span class="on"></span><span class="on"></span><span></span></div>
+      <div class="stepnum">2/3</div>
+    </div>
+    <div class="content">
+      <h2 class="qtitle">Who's coming with you?</h2>
+      <p class="qsub">Tokyo has a different face for every crew</p>
+      <div class="optgrid" id="compgrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ Q3 INTERESTS ============ -->
+  <section class="screen" id="q-int">
+    <div class="topbar">
+      <button class="backbtn" onclick="go('q-comp')">←</button>
+      <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+      <div class="stepnum">3/3</div>
+    </div>
+    <div class="content">
+      <h2 class="qtitle">What excites you most?</h2>
+      <p class="qsub">Tap up to 3 — in order of interest</p>
+      <div class="chiparea" id="chiparea"><div class="chipwrap" id="chipwrap"></div></div>
+      <div class="maxnote" id="maxnote">Up to 3 — tap one to deselect it first</div>
+      <div class="stickybottom">
+        <button class="btn" id="intNext" disabled onclick="showResults()">See My Tokyo Match ✨</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="screen" id="results">
+    <div class="topbar">
+      <button class="backbtn" onclick="go('q-int')">←</button>
+      <div style="flex:1;text-align:center;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--sub)">YOUR TOKYO MATCH</div>
+      <button class="linkbtn" onclick="restart()">Retake</button>
+    </div>
+    <div class="content">
+      <div class="persona" id="personaCard"></div>
+      <h3 class="seche">Your top Tokyo spots</h3>
+      <p class="sechesub">Ranked by how well they match you — tap a card for insider tips</p>
+      <div id="spotlist"></div>
+      <p class="morenote" id="morenote"></p>
+      <details class="credits"><summary>📷 Photo credits (Wikimedia Commons)</summary><div class="creditbody"></div></details>
+      <div class="stickybottom">
+        <button class="btn" onclick="go('q-days')">Build My Itinerary 🗓️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DURATION ============ -->
+  <section class="screen" id="q-days">
+    <div class="topbar">
+      <button class="backbtn" onclick="go('results')">←</button>
+      <div style="flex:1;text-align:center;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--sub)">LAST STEP</div>
+      <div style="width:38px"></div>
+    </div>
+    <div class="content">
+      <h2 class="qtitle">How long are you staying?</h2>
+      <p class="qsub">We'll group spots by neighborhood to save you train time</p>
+      <div class="optgrid" id="daysgrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ ITINERARY ============ -->
+  <section class="screen" id="itinerary">
+    <div class="topbar">
+      <button class="backbtn" onclick="go('q-days')">←</button>
+      <div style="flex:1;text-align:center;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--sub)">YOUR ITINERARY</div>
+      <button class="linkbtn" onclick="restart()">Restart</button>
+    </div>
+    <div class="content">
+      <div class="itin-head">
+        <div class="days" id="itinDays"></div>
+        <h1 id="itinTitle" style="font-size:24px;margin-top:6px"></h1>
+        <p style="font-size:13.5px;color:var(--sub);margin-top:6px" id="itinSub"></p>
+      </div>
+      <div class="slideshow" id="slideshow"></div>
+      <div id="dayslist" style="margin-top:18px"></div>
+      <div class="itin-actions">
+        <button class="btn ghost" onclick="copyPlan()">📋 Copy plan</button>
+        <button class="btn ghost" onclick="window.print()">🖨️ Print / PDF</button>
+      </div>
+      <p class="disclaimer">Opening hours, prices and reservation rules change often — please check official websites before you go.<br>Made with ❤️ for Tokyo travelers.</p>
+      <details class="credits"><summary>📷 Photo credits (Wikimedia Commons)</summary><div class="creditbody"></div></details>
+    </div>
+  </section>
+
+</div>
+<div class="modal" id="spotModal" onclick="if(event.target===this)closeSpot()">
+  <div class="modalcard" id="modalcard"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================================================================
+   DATA
+================================================================ */
+const INTERESTS = [
+  {id:'history', emoji:'⛩️', label:'History & Temples'},
+  {id:'food',    emoji:'🍣', label:'Food & Markets'},
+  {id:'anime',   emoji:'🎮', label:'Anime & Gaming'},
+  {id:'night',   emoji:'🌃', label:'Nightlife'},
+  {id:'shopping',emoji:'🛍️', label:'Shopping & Fashion'},
+  {id:'art',     emoji:'🎨', label:'Art & Museums'},
+  {id:'nature',  emoji:'🌿', label:'Nature & Gardens'},
+  {id:'views',   emoji:'🗼', label:'Views & Photo Spots'},
+  {id:'onsen',   emoji:'♨️', label:'Onsen & Relaxation'},
+  {id:'theme',   emoji:'🎢', label:'Theme Parks & Fun'},
+  {id:'hike',    emoji:'🥾', label:'Hiking & Day Trips'},
+  {id:'local',   emoji:'☕', label:'Cafés & Local Life'},
+];
+
+const AGES = [
+  {id:'y1', emoji:'✨', label:'18–24'},
+  {id:'y2', emoji:'🎒', label:'25–34'},
+  {id:'y3', emoji:'🧳', label:'35–54'},
+  {id:'y4', emoji:'🍵', label:'55+'},
+];
+
+const COMPS = [
+  {id:'solo',   emoji:'🚶', label:'Solo',    sub:'Just me & Tokyo'},
+  {id:'couple', emoji:'💑', label:'Couple',  sub:'A trip for two'},
+  {id:'friends',emoji:'🎉', label:'Friends', sub:'The group chat, live'},
+  {id:'family', emoji:'👨‍👩‍👧‍👦', label:'Family', sub:'Kids welcome'},
+];
+
+const DAYOPTS = [
+  {n:1, emoji:'⚡', label:'1 day'},
+  {n:2, emoji:'🌗', label:'2 days'},
+  {n:3, emoji:'⭐', label:'3 days', tag:'Most popular'},
+  {n:4, emoji:'🌸', label:'4 days'},
+  {n:5, emoji:'🗼', label:'5 days'},
+  {n:7, emoji:'🎌', label:'1 week'},
+];
+
+const PERSONAS = {
+  history: {emoji:'⛩️', name:'The Time Traveler',  desc:'Old Edo calls you — temples at dawn, castle stones, and incense drifting through the air.'},
+  food:    {emoji:'🍣', name:'The Flavor Hunter',   desc:'You plan trips around meals — morning markets, smoky alleys, one perfect bite at a time.'},
+  anime:   {emoji:'🎮', name:'The 2D Dreamer',      desc:'Neon arcades, gachapon rattles, that one exclusive figure — Tokyo is your final boss.'},
+  night:   {emoji:'🌃', name:'The Neon Owl',        desc:'Your Tokyo switches on at sunset — lantern alleys, rooftop bars, last-train roulette.'},
+  shopping:{emoji:'🛍️', name:'The Style Curator',   desc:'From Ginza flagships to Harajuku vintage — your suitcase is going home heavier.'},
+  art:     {emoji:'🎨', name:'The Sense Seeker',    desc:'You travel to feel — immersive light, quiet museums, and design hiding in the details.'},
+  nature:  {emoji:'🌿', name:'The Zen Wanderer',    desc:'You breathe easiest under trees — imperial gardens, forest shrines, mountains on the horizon.'},
+  views:   {emoji:'🌆', name:'The Skyline Chaser',  desc:'Golden hour, glass edges, and that one photo everyone will ask you about.'},
+  onsen:   {emoji:'♨️', name:'The Slow Soaker',     desc:'Steam, tatami, no schedule — you came to melt, beautifully.'},
+  theme:   {emoji:'🎢', name:'The Joy Maximizer',   desc:'Parades, wands and transforming robots — you are fluent in fun.'},
+  hike:    {emoji:'🥾', name:'The Trail Blazer',    desc:'Cable cars up, ramen after — your Tokyo comes with summit views.'},
+  local:   {emoji:'☕', name:'The Local at Heart',  desc:'Backstreets, third-wave coffee, shop cats — you travel like you already live there.'},
+};
+
+const ZONE_GRAD = {
+  east:    ['#FFD9A0','#FF9A62'],
+  shibuya: ['#FFC6D9','#FF7BA9'],
+  shinjuku:['#C9B8FF','#8E7BFF'],
+  central: ['#FFE9A8','#FFC24B'],
+  bay:     ['#A8E6E2','#4FC3BE'],
+  roppongi:['#D3C4F5','#9A7BE0'],
+  west:    ['#CBEBB4','#8CC96B'],
+  resort:  ['#FFC9EC','#FF8AD4'],
+  takao:   ['#BFE6C3','#6FBF7E'],
+  daytrip: ['#B7D9FF','#6FA8FF'],
+};
+
+/* tags: interest→weight(1-3) / pop: baseline popularity for fallback ranking
+   ages / comp: +1 boost lists. notFor: -2 penalty. */
+const SPOTS = [
+  {id:'sensoji', name:'Sensō-ji Temple & Nakamise Street', area:'Asakusa', station:'Asakusa Stn', zone:'east', emoji:'⛩️', pop:3,
+   tags:{history:3, food:2, views:1, local:1}, ages:['y3','y4'], comp:[],
+   desc:"Tokyo's oldest temple (founded 645) behind the giant red Kaminarimon lantern gate. The 250 m Nakamise street leading to it is lined with snack and craft stalls.",
+   tip:'Go before 9 am for calm photos, then try melon-pan and ningyo-yaki on Nakamise. Gorgeously lit up at night, and kimono rental shops are everywhere.',
+   best:'Morning', dur:'2–3 h', plan:'Kaminarimon photo → Nakamise snacks → main hall & pagoda'},
+
+  {id:'skytree', name:'Tokyo Skytree', area:'Sumida', station:'Oshiage Stn', zone:'east', emoji:'🏙️', pop:3,
+   tags:{views:3, shopping:1, theme:1}, ages:[], comp:['family'],
+   desc:"Japan's tallest tower (634 m) with two observation decks over the endless cityscape — plus the Solamachi mall and an aquarium at its feet.",
+   tip:'On clear winter mornings you can spot Mt. Fuji. Buy timed tickets online to skip the queue — sunset slots go first.',
+   best:'Afternoon', dur:'2 h', plan:'Tembo Deck views · Solamachi mall below'},
+
+  {id:'shibuyax', name:'Shibuya Crossing & Hachikō', area:'Shibuya', station:'Shibuya Stn', zone:'shibuya', emoji:'🚦', pop:3,
+   tags:{views:2, night:2, local:1}, ages:[], comp:['friends'],
+   desc:"The world's busiest pedestrian scramble — up to 3,000 people per green light — right beside the statue of Hachikō, Japan's most loyal dog.",
+   tip:"Most cinematic after dark. Free views from the Shibuya Scramble Square walkway or MAG's PARK rooftop across the street.",
+   best:'Evening', dur:'1 h', plan:'Cross it once, then watch the wave from above'},
+
+  {id:'shibuyasky', name:'SHIBUYA SKY Observation Deck', area:'Shibuya', station:'Shibuya Stn', zone:'shibuya', emoji:'🌆', pop:3,
+   tags:{views:3, night:1}, ages:['y1','y2'], comp:['couple','friends'],
+   desc:'An open-air rooftop 229 m above the Crossing, with a glass edge, hammock nets and Tokyo\'s most Instagrammed skyline view.',
+   tip:'Sunset slots sell out days ahead — book online early. The 46F rooftop bar "Paradise Lounge" is a smooth next stop.',
+   best:'Sunset', dur:'1.5 h', plan:'Book ahead — sunset from the open-air Sky Edge'},
+
+  {id:'meiji', name:'Meiji Jingu Shrine', area:'Harajuku', station:'Harajuku Stn', zone:'shibuya', emoji:'🌳', pop:2,
+   tags:{history:3, nature:2}, ages:['y3','y4'], comp:[],
+   desc:'A serene shrine inside a 100,000-tree forest in the middle of the city — massive torii gates, sake-barrel walls, and total quiet.',
+   tip:'Early morning means misty calm, and around 10 am you may catch a traditional Shinto wedding procession. Free entry.',
+   best:'Morning', dur:'1.5 h', plan:'Forest path → grand torii → main shrine'},
+
+  {id:'takeshita', name:'Harajuku: Takeshita & Cat Street', area:'Harajuku', station:'Harajuku Stn', zone:'shibuya', emoji:'🌈', pop:2,
+   tags:{shopping:3, food:2, anime:1, local:1}, ages:['y1'], comp:['friends'],
+   desc:'Ground zero of kawaii culture: crepe stands, rainbow cotton candy, vintage dens and wild fashion, spilling into the calmer, stylish Cat Street.',
+   tip:"Weekday mornings are half as crowded. Grab a crepe, then check HARAKADO's free rooftop terrace for a Harajuku overview.",
+   best:'Afternoon', dur:'2 h', plan:'Crepes & kawaii shops → vintage on Cat Street'},
+
+  {id:'teamlab', name:'teamLab Planets TOYOSU', area:'Toyosu', station:'Shin-Toyosu Stn', zone:'bay', emoji:'💫', pop:3,
+   tags:{art:3, views:1, theme:1}, ages:['y1','y2'], comp:['couple','family'],
+   desc:'Walk barefoot through knee-deep water among glowing digital koi in this immersive "body-in-art" museum — one of the most visited single-artist museums on Earth.',
+   tip:'Book 1–2 weeks ahead and wear shorts (you will get wet to the knees). Its sister museum teamLab Borderless is at Azabudai Hills.',
+   best:'Afternoon', dur:'2 h', plan:'Barefoot water rooms & mirror gardens (book ahead)'},
+
+  {id:'borderless', name:'teamLab Borderless (Azabudai Hills)', area:'Azabudai', station:'Kamiyachō Stn', zone:'roppongi', emoji:'🌌', pop:2,
+   tags:{art:3, views:1}, ages:['y1','y2'], comp:['couple'],
+   desc:'The "museum without a map", reborn in 2024 beneath Japan\'s tallest skyscraper — borderless digital artworks that drift from room to room around you.',
+   tip:'Different from Planets: Borderless = wandering exploration, Planets = barefoot water walk. Timed tickets online only.',
+   best:'Afternoon', dur:'2.5 h', plan:'Wander the borderless light worlds (book ahead)'},
+
+  {id:'tsukiji', name:'Tsukiji Outer Market', area:'Tsukiji', station:'Tsukiji Stn', zone:'central', emoji:'🍣', pop:2,
+   tags:{food:3, local:2, history:1}, ages:['y2','y3'], comp:['solo'],
+   desc:"400+ stalls of tuna sashimi, fluffy tamagoyaki, grilled scallops and hand-forged knives — Tokyo's favorite breakfast market.",
+   tip:'Come hungry before 10 am (Tue–Sat). For the wholesale tuna auction, the viewing deck is at Toyosu Market nearby.',
+   best:'Morning', dur:'2 h', plan:'Tuna sashimi, tamagoyaki & street-food breakfast'},
+
+  {id:'gyoen', name:'Shinjuku Gyoen National Garden', area:'Shinjuku', station:'Shinjuku-gyoemmae', zone:'shinjuku', emoji:'🌸', pop:2,
+   tags:{nature:3, local:1}, ages:['y3','y4'], comp:['couple','solo'],
+   desc:"58 hectares of French, English and Japanese gardens — Tokyo's favorite picnic escape, spectacular in cherry-blossom and autumn-leaf seasons.",
+   tip:'The ¥500 entry keeps it peaceful. The old greenhouse is a hidden gem. Closed Mondays; no alcohol inside.',
+   best:'Afternoon', dur:'2 h', plan:'Picnic under the trees — ¥500 well spent'},
+
+  {id:'goldengai', name:'Golden Gai & Omoide Yokochō', area:'Shinjuku', station:'Shinjuku Stn', zone:'shinjuku', emoji:'🏮', pop:3,
+   tags:{night:3, food:2, local:2}, ages:['y2','y3'], comp:['solo','friends','couple'], notFor:['family'],
+   desc:'Two lantern-lit alley worlds: smoky yakitori grills under the train tracks, then 280 six-seat bars packed into four tiny blocks — Shinjuku nights at their most cinematic.',
+   tip:'Yakitori in Omoide Yokochō first, bar-hopping in Golden Gai after 9 pm. Look for "no cover charge" signs and bring cash.',
+   best:'Evening', dur:'2.5 h', plan:'Yakitori in Omoide Yokochō → tiny-bar hop'},
+
+  {id:'tocho', name:'Tokyo Gov. Building Observatory', area:'Shinjuku', station:'Tochōmae Stn', zone:'shinjuku', emoji:'🌇', pop:1,
+   tags:{views:2, night:1}, ages:[], comp:['solo'],
+   desc:"A free observatory 202 m up Shinjuku's twin-tower city hall — Mt. Fuji on clear days, and the world's largest projection-mapping show on its facade after dark.",
+   tip:'Completely free. Go 45 min before sunset to watch the city switch on; the projection mapping runs nightly from dusk.',
+   best:'Sunset', dur:'1 h', plan:'Free 202 m views — Fuji on clear days'},
+
+  {id:'akiba', name:'Akihabara Electric Town', area:'Akihabara', station:'Akihabara Stn', zone:'east', emoji:'🕹️', pop:2,
+   tags:{anime:3, shopping:2, night:1}, ages:['y1','y2'], comp:['solo','friends'],
+   desc:'Multi-floor anime emporiums, retro game arcades, gachapon halls and maid cafés — the world capital of otaku culture.',
+   tip:'Start at Radio Kaikan, dig for retro games at Super Potato, then a themed café. Many shops are tax-free with your passport.',
+   best:'Afternoon', dur:'3 h', plan:'Anime towers, retro games & gachapon halls'},
+
+  {id:'nintendo', name:'Nintendo TOKYO & Pokémon Center', area:'Shibuya', station:'Shibuya Stn', zone:'shibuya', emoji:'🎮', pop:2,
+   tags:{anime:3, shopping:2, theme:1}, ages:['y1'], comp:['family','friends'],
+   desc:'Official Nintendo and Pokémon mega-stores side by side on Shibuya PARCO\'s 6F, with exclusive goods, a giant Mewtwo, plus Capcom and Jump stores.',
+   tip:'Weekday mornings dodge the entry lines. More Pokémon at Mega Tokyo in Ikebukuro; PARCO\'s rooftop terrace is free.',
+   best:'Afternoon', dur:'1.5 h', plan:'Nintendo TOKYO + Pokémon Center in PARCO'},
+
+  {id:'ghibli', name:'Ghibli Museum', area:'Mitaka', station:'Mitaka Stn', zone:'west', emoji:'🍃', pop:2,
+   tags:{anime:2, art:3, nature:1}, ages:[], comp:['family','couple'],
+   desc:"Hayao Miyazaki's whimsical museum-house: original sketches, a giant plush Totoro, the rooftop Robot Soldier, and a short film you can only watch here.",
+   tip:'Tickets go on sale on the 10th of each month for the following month and sell out fast — plan early. Stroll Inokashira Park after.',
+   best:'Afternoon', dur:'2.5 h', plan:'Totoro, original sketches & exclusive short film'},
+
+  {id:'ueno', name:'Ueno Park: Museums, Zoo & Ameyoko', area:'Ueno', station:'Ueno Stn', zone:'east', emoji:'🏛️', pop:2,
+   tags:{art:3, history:2, nature:1}, ages:['y3','y4'], comp:['family'],
+   desc:"Japan's first public park: samurai swords and kimono at the Tokyo National Museum, pandas at Ueno Zoo, and the buzzing Ameyoko street market next door.",
+   tip:'The National Museum alone is worth half a day — rent the audio guide. Finish with street snacks in Ameyoko market.',
+   best:'Morning', dur:'3 h', plan:'National Museum → zoo pandas → Ameyoko market'},
+
+  {id:'yanaka', name:'Yanaka Old Town', area:'Yanaka', station:'Nippori Stn', zone:'east', emoji:'🐈', pop:1,
+   tags:{local:3, history:2, food:1}, ages:['y3','y4'], comp:['solo','couple'],
+   desc:'Old-Tokyo lanes that survived the 20th century: temple-lined streets, craft shops, street cats and the retro Yanaka Ginza shopping arcade.',
+   tip:'Climb the "Yūyake Dandan" sunset stairs, snack through Yanaka Ginza, and detour to the red torii tunnel of Nezu Shrine.',
+   best:'Afternoon', dur:'2 h', plan:'Yanaka Ginza arcade, temple lanes & street cats'},
+
+  {id:'ryogoku', name:'Sumo Town: Ryōgoku', area:'Ryōgoku', station:'Ryōgoku Stn', zone:'east', emoji:'🤼', pop:1,
+   tags:{history:2, local:2, theme:1}, ages:[], comp:[],
+   desc:"Tokyo's sumo heartland: the Kokugikan stadium, chanko-nabe hotpot restaurants run by ex-wrestlers, and morning training you can watch at some stables.",
+   tip:'Grand tournaments hit Tokyo in Jan, May & Sep — book seats early. Off-season, join a morning-practice viewing tour, then eat chanko-nabe.',
+   best:'Morning', dur:'2 h', plan:'Sumo stadium area & chanko-nabe lunch'},
+
+  {id:'imperial', name:'Imperial Palace East Gardens', area:'Marunouchi', station:'Tokyo Stn', zone:'central', emoji:'🏯', pop:1,
+   tags:{history:3, nature:2}, ages:['y3','y4'], comp:[],
+   desc:"The massive stone ramparts and gardens of former Edo Castle — now the Emperor's home — with the dreamy Chidorigafuchi moat a short walk away.",
+   tip:'Free entry (closed Mon & Fri). In late March, row a boat under the cherry blossoms at Chidorigafuchi — pure magic.',
+   best:'Morning', dur:'2 h', plan:'East Gardens ramparts & moat-side stroll'},
+
+  {id:'ginza', name:'Ginza & the Depachika Food Halls', area:'Ginza', station:'Ginza Stn', zone:'central', emoji:'💎', pop:2,
+   tags:{shopping:3, food:2, art:1}, ages:['y2','y3','y4'], comp:['couple'],
+   desc:"Tokyo's grand shopping boulevard: 12-floor flagships, century-old stationery at Itoya, and dazzling basement food halls (depachika) under the department stores.",
+   tip:'Weekend afternoons the main street goes car-free. Raid the depachika under Mitsukoshi for picnic supplies you\'ll dream about later.',
+   best:'Afternoon', dur:'2 h', plan:'Flagship stores → Itoya stationery → depachika'},
+
+  {id:'tower', name:'Tokyo Tower & Zōjō-ji Temple', area:'Shibakōen', station:'Akabanebashi Stn', zone:'roppongi', emoji:'🗼', pop:2,
+   tags:{views:2, night:2, history:1}, ages:[], comp:['couple'],
+   desc:'The beloved 333 m orange icon glowing over 400-year-old Zōjō-ji Temple — old and new Tokyo in a single frame.',
+   tip:"The classic photo is from Zōjō-ji's gate. Come at dusk: temple first, then ride to the main deck as the city lights come on.",
+   best:'Evening', dur:'2 h', plan:'Zōjō-ji temple first, then the lit-up tower'},
+
+  {id:'mori', name:'Mori Art Museum & Tokyo City View', area:'Roppongi', station:'Roppongi Stn', zone:'roppongi', emoji:'🖼️', pop:1,
+   tags:{art:3, views:2, night:1}, ages:['y2','y3'], comp:['couple','solo'],
+   desc:'Bold contemporary art 53 floors up Roppongi Hills, sharing the tower with the open-late Tokyo City View deck — art and skyline on one ticket.',
+   tip:'Open until 22:00 most nights — perfect after dinner. The National Art Center and 21_21 Design Sight complete the "art triangle" nearby.',
+   best:'Evening', dur:'2 h', plan:'Art on the 53F + night skyline from City View'},
+
+  {id:'odaiba', name:'Odaiba & the Unicorn Gundam', area:'Odaiba', station:'Daiba Stn', zone:'bay', emoji:'🤖', pop:2,
+   tags:{anime:2, theme:2, views:1}, ages:[], comp:['family','friends'],
+   desc:'A futuristic bay island: the 20 m life-size Unicorn Gundam that transforms on schedule, mega game arcades, and beach views of Rainbow Bridge.',
+   tip:'Gundam "transformation" shows run several times daily (light shows after dark). Grab the front seat of the driverless Yurikamome train.',
+   best:'Afternoon', dur:'2.5 h', plan:'Unicorn Gundam show & Rainbow Bridge views'},
+
+  {id:'manyo', name:'Toyosu Manyō Club Onsen', area:'Toyosu', station:'Shijō-mae Stn', zone:'bay', emoji:'♨️', pop:1,
+   tags:{onsen:3, food:2, views:1}, ages:['y3','y4'], comp:['couple','family'],
+   desc:'A 2024 Edo-style hot-spring resort beside Toyosu fish market: rooftop open-air baths with bay views, above the Senkyaku Banrai street-food village.',
+   tip:'Open 24 h — the perfect jet-lag fix. Pair it with the 5:30 am tuna auction next door and a sashimi breakfast. Towels included.',
+   best:'Evening', dur:'3 h', plan:'Rooftop bay-view baths — towels included'},
+
+  {id:'shimokita', name:'Shimokitazawa', area:'Shimokitazawa', station:'Shimokitazawa Stn', zone:'west', emoji:'🎸', pop:1,
+   tags:{local:3, shopping:2, night:1, food:1}, ages:['y1','y2'], comp:['solo','friends'],
+   desc:"Tokyo's coolest 'village': vintage clothing dens, record stores, tiny theaters and third-wave coffee in a maze of walkable lanes.",
+   tip:'Hunt vintage at New York Joe (inside an old bathhouse!), then join the neighborhood obsession: soup curry. Sundays are liveliest.',
+   best:'Afternoon', dur:'2.5 h', plan:'Vintage-shop maze → coffee → curry'},
+
+  {id:'nakameguro', name:'Nakameguro & Daikanyama', area:'Nakameguro', station:'Nakameguro Stn', zone:'west', emoji:'☕', pop:1,
+   tags:{local:3, nature:1, shopping:1, food:1}, ages:['y2'], comp:['couple'],
+   desc:"A leafy canal lined with indie boutiques and cafés, next to Daikanyama's design bookstores — Tokyo at its most effortlessly stylish.",
+   tip:'Legendary under the cherry blossoms (late March). Visit the Starbucks Reserve Roastery and Daikanyama T-Site bookstore.',
+   best:'Afternoon', dur:'2 h', plan:'Canal stroll → Daikanyama T-Site → Roastery'},
+
+  {id:'harrypotter', name:'Warner Bros. Studio Tour (Harry Potter)', area:'Nerima', station:'Toshimaen Stn', zone:'resort', emoji:'🪄', pop:2,
+   tags:{theme:3, art:1}, ages:['y1'], comp:['family','friends'],
+   desc:"The world's largest indoor Harry Potter attraction: walk through the Great Hall, Diagon Alley and Platform 9¾ on real film-scale sets.",
+   tip:'Allow about 4 hours; tickets are date-timed and online only. Butterbeer included in the fun — the Hogwarts Express photo op is a must.',
+   best:'Morning', dur:'4 h', plan:'Great Hall, Diagon Alley & butterbeer (4 h)'},
+
+  {id:'disney', name:'Tokyo Disney Resort', area:'Maihama', station:'Maihama Stn', zone:'resort', emoji:'🏰', pop:2,
+   tags:{theme:3}, ages:['y1'], comp:['family','couple','friends'],
+   desc:'Two parks: classic Disneyland and the uniquely Japanese DisneySea — often ranked the world\'s best theme park, now with the Fantasy Springs area.',
+   tip:"DisneySea's Fantasy Springs (Frozen, Rapunzel, Peter Pan) is the hot ticket — use Premier Access in the app. Go on a weekday if you can.",
+   best:'Full day', dur:'10 h', plan:'Full day — DisneySea & Fantasy Springs if you can'},
+
+  {id:'takao', name:'Mount Takao', area:'Hachiōji', station:'Takaosanguchi Stn', zone:'takao', emoji:'⛰️', pop:1,
+   tags:{hike:3, nature:2, history:1, onsen:1, views:1}, ages:[], comp:['family'],
+   desc:"Tokyo's beloved mountain, 50 min from Shinjuku: a cable car, wild monkeys, the mountaintop Yakuō-in temple, and Mt. Fuji views from the summit.",
+   tip:'Cable car up, hike down Trail 1 (or the quieter No. 4). Finish at Keio Takaosan Onsen, right next to the station.',
+   best:'Morning', dur:'5 h', plan:'Cable car up → summit views → trailside onsen'},
+
+  {id:'hakone', name:'Day Trip: Hakone', area:'Kanagawa', station:'85 min from Shinjuku', zone:'daytrip', emoji:'⛴️', pop:2,
+   tags:{nature:3, onsen:3, views:2, hike:2}, ages:['y3','y4'], comp:['couple','family'],
+   desc:'Ropeways over a volcanic valley, a pirate ship across Lake Ashi with Mt. Fuji behind, open-air art museums and famous hot springs.',
+   tip:'Buy the Hakone Free Pass (covers the whole transport loop). Fuji is clearest before noon; try the black eggs boiled at Ōwakudani.',
+   best:'Full day', dur:'10 h', plan:'Loop: train → ropeway → pirate ship → onsen'},
+
+  {id:'kamakura', name:'Day Trip: Kamakura & Enoshima', area:'Kanagawa', station:'~1 h from Tokyo Stn', zone:'daytrip', emoji:'🧘', pop:2,
+   tags:{history:3, nature:2, views:1, food:1}, ages:[], comp:[],
+   desc:'The seaside "Kyoto of the East": the 13 m bronze Great Buddha, hydrangea temples, surf beaches and the retro Enoden tram to Enoshima island.',
+   tip:'Great Buddha → Hase-dera → shirasu-don lunch → Enoden tram to Enoshima for sunset. Rent bikes to dodge the crowds.',
+   best:'Full day', dur:'10 h', plan:'Great Buddha → Hase-dera → Enoden to Enoshima'},
+
+  {id:'nikko', name:'Day Trip: Nikkō', area:'Tochigi', station:'~2 h from Asakusa', zone:'daytrip', emoji:'🙈', pop:1,
+   tags:{history:3, nature:3, hike:1}, ages:['y3','y4'], comp:[],
+   desc:'A UNESCO mountain sanctuary: the gold-leafed Tōshōgū Shrine (home of the three wise monkeys), giant cedar avenues and the Kegon waterfall.',
+   tip:'Start early — it deserves a full day. The World Heritage pass from Asakusa covers trains and buses. Late-October foliage is unreal.',
+   best:'Full day', dur:'11 h', plan:"Tōshōgū's carvings → cedar avenues → waterfall"},
+
+  {id:'fuji', name:'Day Trip: Mt. Fuji & Kawaguchiko', area:'Yamanashi', station:'~2 h by bus from Shinjuku', zone:'daytrip', emoji:'🗻', pop:2,
+   tags:{nature:3, views:3, hike:2, onsen:1}, ages:[], comp:['couple'],
+   desc:'The postcard view: Mt. Fuji over Lake Kawaguchiko, the Chureito Pagoda photo spot, lakeside cafés and onsen with the mountain in sight.',
+   tip:'Check the weather the night before — Fuji hides in clouds about half the time. Direct buses from Shinjuku sell out; reserve seats.',
+   best:'Full day', dur:'11 h', plan:'Chureito Pagoda shot → lakeside → onsen'},
+];
+
+/* ================================================================
+   SPOT DETAILS (hours / phone / nearby / maps query)
+   Hours & phone numbers change — the site disclaimer asks users to verify.
+================================================================ */
+const SPOT_INFO = {
+  sensoji:    {hours:'Main hall 6:00–17:00 · grounds always open (lit until ~23:00)', tel:'03-3842-0181', nearby:'Kappabashi Kitchen Street · Sumida Park river walk · Tokyo Skytree (15 min walk)'},
+  skytree:    {hours:'8:00–22:00 (last entry 21:00)', tel:'0570-55-0634', nearby:'Solamachi mall & Sumida Aquarium below · Asakusa one stop away'},
+  shibuyax:   {hours:'Always open — best after dark', nearby:'Center-gai · MAG\'s PARK rooftop view · Shibuya Yokochō food alley', gq:'Shibuya Scramble Crossing'},
+  shibuyasky: {hours:'10:00–22:30 (last entry 21:20) · online tickets', nearby:'Shibuya Crossing below · Nintendo TOKYO in PARCO (5 min)', gq:'Shibuya Sky'},
+  meiji:      {hours:'Sunrise–sunset (≈5:00–18:00)', tel:'03-3379-5511', nearby:'Takeshita Street (5 min) · Yoyogi Park next door · Omotesandō cafés', gq:'Meiji Jingu'},
+  takeshita:  {hours:'Shops ≈10:00–20:00', nearby:'Meiji Jingu (5 min) · Cat Street vintage shops · HARAKADO rooftop', gq:'Takeshita Street Harajuku'},
+  teamlab:    {hours:'9:00–22:00 (varies) · timed tickets, online only', nearby:'Senkyaku Banrai food hall & onsen (10 min walk) · Toyosu Market', gq:'teamLab Planets TOKYO'},
+  borderless: {hours:'9:00–21:00 (varies) · timed tickets, online only', nearby:'Azabudai Hills mall & garden · Tokyo Tower (12 min walk)', gq:'teamLab Borderless Azabudai Hills'},
+  tsukiji:    {hours:'Stalls ≈5:00–14:00 · many close Sun & Wed', nearby:'Hama-rikyū Gardens (12 min walk) · Ginza (one stop) · Tsukiji Hongan-ji', gq:'Tsukiji Outer Market'},
+  gyoen:      {hours:'9:00–17:30 (to 18:30 in summer) · closed Mon', tel:'03-3350-0151', nearby:'Golden Gai & Omoide Yokochō (15 min) · NEWoMan food hall', gq:'Shinjuku Gyoen'},
+  goldengai:  {hours:'Bars from ≈19:00 until late', nearby:'Kabukichō & the Godzilla Head · Hanazono Shrine · 24 h Don Quijote', gq:'Golden Gai Shinjuku'},
+  tocho:      {hours:'9:30–22:00 · projection mapping after dark', tel:'03-5321-1111', nearby:'Shinjuku Central Park · Omoide Yokochō (12 min walk)', gq:'Tokyo Metropolitan Government Building Observatory'},
+  akiba:      {hours:'Shops ≈10:00–20:00, arcades until 23:00', nearby:'Kanda Myōjin shrine · mAAch ecute under the old station · Jimbōchō book town', gq:'Akihabara Electric Town'},
+  nintendo:   {hours:'10:00–21:00 (PARCO hours)', nearby:'Shibuya Crossing (5 min) · Miyashita Park rooftop · Tower Records', gq:'Nintendo TOKYO Shibuya PARCO'},
+  ghibli:     {hours:'10:00–18:00 · closed Tue · advance tickets only', tel:'0570-055-777', nearby:'Inokashira Park & its boat pond · Kichijōji\'s Harmonica Yokochō', gq:'Ghibli Museum Mitaka'},
+  ueno:       {hours:'Park always open · museums ≈9:30–17:00, closed Mon', tel:'050-5541-8600', nearby:'Ameyoko market · Yanaka Old Town (walkable) · Akihabara (one JR stop)', gq:'Ueno Park'},
+  yanaka:     {hours:'Shops ≈10:00–18:00', nearby:'Nezu Shrine torii tunnel · Yūyake Dandan stairs · SCAI the Bathhouse gallery', gq:'Yanaka Ginza'},
+  ryogoku:    {hours:'Tournaments Jan · May · Sep, ≈8:00–18:00', tel:'03-3623-5111', nearby:'Sumida Hokusai Museum · chanko-nabe restaurants · Kyū-Yasuda Garden', gq:'Ryogoku Kokugikan'},
+  imperial:   {hours:'9:00–17:00 (season varies) · closed Mon & Fri', nearby:'Tokyo Station red-brick facade · Marunouchi shopping · Chidorigafuchi moat', gq:'Imperial Palace East Gardens'},
+  ginza:      {hours:'Shops ≈11:00–20:00 · weekend car-free afternoons', nearby:'Kabuki-za theater · Hama-rikyū Gardens · Tsukiji (one stop)', gq:'Ginza Tokyo'},
+  tower:      {hours:'Main deck 9:00–23:00 (last entry 22:30)', tel:'03-3433-5111', nearby:'Zōjō-ji Temple · Shiba Park · Azabudai Hills (10 min walk)', gq:'Tokyo Tower'},
+  mori:       {hours:'10:00–22:00 (Tue to 17:00)', tel:'050-5541-8600', nearby:'The National Art Center (10 min) · 21_21 Design Sight · Keyakizaka street', gq:'Mori Art Museum'},
+  odaiba:     {hours:'Gundam shows several times daily · light-ups after dark', nearby:'DiverCity mall · Odaiba beach & Rainbow Bridge view · Fuji TV building', gq:'Unicorn Gundam Statue Odaiba'},
+  manyo:      {hours:'Open 24 h — baths all night', nearby:'Toyosu Market tuna auction (5:30 am) · teamLab Planets (10 min walk)', gq:'Toyosu Manyo Club'},
+  shimokita:  {hours:'Shops ≈11:00–20:00, bars later', nearby:'Bonus Track complex · reload mall · tiny live houses everywhere', gq:'Shimokitazawa'},
+  nakameguro: {hours:'Boutiques ≈11:00–19:00', nearby:'Daikanyama T-Site · Starbucks Reserve Roastery · Saigōyama Park', gq:'Nakameguro'},
+  harrypotter:{hours:'≈9:30–19:30 · date-timed tickets, online only', nearby:'Niwa-no-Yu onsen next door · Ikebukuro (15 min)', gq:'Warner Bros Studio Tour Tokyo'},
+  disney:     {hours:'≈9:00–21:00 · check the park calendar', tel:'0570-00-8632', nearby:'Ikspiari mall · Bon Voyage Disney store · resort monorail', gq:'Tokyo Disney Resort'},
+  takao:      {hours:'Cable car 8:00–≈17:45', nearby:'Keiō Takaosan Onsen at the base · Takao 599 Museum · Yakuō-in temple', gq:'Mount Takao'},
+  hakone:     {hours:'Ropeway ≈9:00–17:00 · sights vary', nearby:'Ōwakudani black eggs · Hakone Open-Air Museum · Lake Ashi pirate ship', gq:'Hakone Shrine'},
+  kamakura:   {hours:'Great Buddha 8:00–17:30', tel:'0467-22-0703', nearby:'Hase-dera Temple · Komachi-dōri street · Enoshima island (Enoden tram)', gq:'Kotoku-in Great Buddha Kamakura'},
+  nikko:      {hours:'Tōshōgū 9:00–17:00 (Nov–Mar to 16:00)', tel:'0288-54-0560', nearby:'Shinkyō sacred bridge · Kanmangafuchi abyss · Kegon Falls (bus)', gq:'Nikko Toshogu'},
+  fuji:       {hours:'Pagoda viewpoint always open — magic at sunrise', nearby:'Lake Kawaguchiko cafés · Oishi Park flower fields · lakeside onsen', gq:'Chureito Pagoda'},
+};
+
+/* ================================================================
+   TRANSIT between consecutive stops (curated pairs + zone fallback)
+================================================================ */
+const TRANSIT_PAIRS = {
+  'sensoji|ueno':'🚇 5 min · Ginza Line', 'sensoji|skytree':'🚶 15–20 min riverside walk',
+  'sensoji|ryogoku':'🚇 ~10 min · Asakusa→Ōedo Line', 'sensoji|yanaka':'🚃 ~20 min · via Ueno',
+  'sensoji|akiba':'🚇 ~15 min · via Ueno', 'sensoji|tsukiji':'🚇 ~20 min · Asakusa Line',
+  'ueno|yanaka':'🚶 ~15 min walk', 'ueno|akiba':'🚃 4 min · JR Yamanote',
+  'ueno|skytree':'🚇 ~15 min · Ginza Line→Asakusa', 'yanaka|akiba':'🚃 ~10 min · JR from Nippori',
+  'ryogoku|akiba':'🚃 ~10 min · JR Sōbu Line', 'ryogoku|ueno':'🚃 ~15 min', 'ryogoku|yanaka':'🚃 ~20 min',
+  'akiba|skytree':'🚇 ~20 min · via Kuramae',
+  'meiji|takeshita':'🚶 5 min walk', 'takeshita|nintendo':'🚶 ~15 min via Cat Street',
+  'takeshita|shibuyax':'🚶 ~15 min via Cat Street', 'nintendo|shibuyax':'🚶 5 min walk',
+  'nintendo|shibuyasky':'🚶 5 min walk', 'shibuyax|shibuyasky':'🚶 2 min — same square',
+  'meiji|shibuyax':'🚃 2 min · JR Yamanote', 'meiji|shibuyasky':'🚃 2 min · JR Yamanote',
+  'shimokita|nakameguro':'🚃 ~20 min · via Shibuya', 'shimokita|gyoen':'🚃 ~20 min · Odakyū→Shinjuku',
+  'nakameguro|gyoen':'🚃 ~25 min', 'gyoen|tocho':'🚇 ~12 min · Marunouchi Line',
+  'gyoen|goldengai':'🚶 ~15 min walk', 'tocho|goldengai':'🚶 ~15 min walk',
+  'tsukiji|ginza':'🚶 15 min walk (or Hibiya Line 3 min)', 'tsukiji|imperial':'🚇 ~12 min · Hibiya Line',
+  'ginza|imperial':'🚶 ~12 min walk', 'imperial|borderless':'🚇 ~15 min · Hibiya Line',
+  'ginza|borderless':'🚇 ~15 min', 'borderless|tower':'🚶 ~12 min walk',
+  'tower|mori':'🚶 ~15 min walk', 'borderless|mori':'🚶 ~15 min walk',
+  'imperial|teamlab':'🚇 ~25 min · via Toyosu', 'ginza|teamlab':'🚃 ~20 min · Yūrakuchō Line→Yurikamome',
+  'tsukiji|teamlab':'🚇 ~20 min · via Toyosu', 'teamlab|odaiba':'🚃 ~15 min · Yurikamome',
+  'odaiba|manyo':'🚃 ~10 min · Yurikamome', 'teamlab|manyo':'🚶 ~10 min walk',
+  'takao|shibuyasky':'🚃 ~55 min · Keiō Line', 'takao|goldengai':'🚃 ~50 min · Keiō Line',
+  'takao|tocho':'🚃 ~50 min · Keiō Line', 'takao|manyo':'🚃 ~75 min',
+  'harrypotter|gyoen':'🚇 ~25 min · Ōedo Line', 'harrypotter|tocho':'🚇 ~20 min · Ōedo Line',
+  'harrypotter|goldengai':'🚇 ~25 min · Ōedo Line',
+  'ghibli|shimokita':'🚃 ~20 min · Inokashira Line', 'ghibli|nakameguro':'🚃 ~30 min',
+  'ghibli|gyoen':'🚃 ~20 min · JR Chūō Line', 'ghibli|tocho':'🚃 ~20 min · JR Chūō Line',
+  'ghibli|goldengai':'🚃 ~20 min · JR Chūō Line', 'ghibli|shibuyasky':'🚃 ~25 min · Inokashira Line',
+};
+const ZONE_MIN = {
+  east:{east:12,shibuya:35,shinjuku:30,central:18,bay:30,roppongi:25,west:35,takao:70,resort:30},
+  shibuya:{shibuya:10,shinjuku:8,central:25,bay:30,roppongi:18,west:15,takao:55,resort:40},
+  shinjuku:{shinjuku:12,central:20,bay:35,roppongi:20,west:12,takao:50,resort:30},
+  central:{central:12,bay:20,roppongi:15,west:30,takao:60,resort:20},
+  bay:{bay:12,roppongi:28,west:40,takao:75,resort:30},
+  roppongi:{roppongi:12,west:25,takao:60,resort:35},
+  west:{west:20,takao:40,resort:35},
+};
+function transitBetween(a,b){
+  const hit=TRANSIT_PAIRS[a.id+'|'+b.id]||TRANSIT_PAIRS[b.id+'|'+a.id];
+  if(hit) return hit;
+  if(a.zone===b.zone) return '🚶🚇 ~10–15 min';
+  const m=(ZONE_MIN[a.zone]&&ZONE_MIN[a.zone][b.zone])||(ZONE_MIN[b.zone]&&ZONE_MIN[b.zone][a.zone])||25;
+  return '🚇 ~'+m+' min';
+}
+
+/* ================================================================
+   ITINERARY TEMPLATES
+================================================================ */
+const CITY_TPLS = [
+  {id:'east', title:'Old Tokyo & Icons', emoji:'⛩️',
+   slots:[{t:'9:00',pick:['sensoji']},{t:'11:30',pick:['ueno','ryogoku','yanaka']},{t:'14:00',pick:['akiba','yanaka','ueno','ryogoku']},{t:'16:30',pick:['skytree','akiba']}],
+   endNote:'🌙 Dinner near Asakusa or in Solamachi — then see Kaminarimon and the pagoda lit up.'},
+  {id:'shibuya', title:'Shibuya & Harajuku', emoji:'🚦',
+   slots:[{t:'9:30',pick:['meiji']},{t:'11:30',pick:['takeshita']},{t:'14:30',pick:['nintendo','shibuyax']},{t:'17:00',pick:['shibuyasky','shibuyax']}],
+   endNote:'🌙 Dinner in the Shibuya Yokochō food alley, then neon people-watching at the Crossing.'},
+  {id:'westneon', title:'Local West Side & Neon Night', emoji:'🏮',
+   slots:[{t:'10:00',pick:['shimokita','nakameguro']},{t:'13:00',pick:['nakameguro','shimokita']},{t:'15:30',pick:['gyoen']},{t:'17:30',pick:['tocho']},{t:'19:30',pick:['goldengai']}],
+   endNote:'🍜 Late-night ramen in Shinjuku is a rite of passage.'},
+  {id:'baymkt', title:'Market Morning to Future Bay', emoji:'🍣',
+   slots:[{t:'8:30',pick:['tsukiji']},{t:'11:00',pick:['ginza','imperial']},{t:'13:30',pick:['teamlab','odaiba']},{t:'16:00',pick:['odaiba','teamlab']},{t:'18:30',pick:['manyo']}],
+   endNote:'♨️ End soaking in rooftop baths as the bay lights up — they run 24 h.'},
+  {id:'artsky', title:'Art & Skyline', emoji:'🎨',
+   slots:[{t:'10:00',pick:['imperial','ginza']},{t:'13:00',pick:['borderless']},{t:'16:00',pick:['tower']},{t:'18:00',pick:['mori']}],
+   endNote:"🌙 Roppongi's museums stay open late — dinner in Azabudai Hills' food floors."},
+];
+
+const EXPRESS_TPL = {
+  id:'express', title:'Best of Tokyo Express', emoji:'⚡',
+  slots:[{t:'8:30',pick:['sensoji']},{t:'11:00',pick:['tsukiji','meiji','akiba']},{t:'13:30',pick:['takeshita','teamlab','nintendo','ueno','ginza']},{t:'16:30',pick:['shibuyasky','tocho','skytree']},{t:'19:00',pick:['goldengai','shibuyax','tower']}],
+  endNote:'⚡ One day is only a teaser — Tokyo will pull you back.'};
+
+const TAKAO_TPL = {id:'takao', title:'Mountain Air & City Lights', emoji:'⛰️',
+  slots:[{t:'8:30',pick:['takao']},{t:'16:30',pick:['shibuyasky','goldengai','manyo','tocho']}],
+  endNote:'⛰️ Back in the city by late afternoon — trade hiking boots for neon.'};
+
+const DAYTRIP_NOTES = {
+  hakone:'🚆 85 min from Shinjuku on the Romancecar. The Hakone Free Pass covers the loop.',
+  kamakura:'🚆 About 1 h from Tokyo/Shinagawa by JR. Rent a bike near the station.',
+  nikko:'🚆 About 2 h from Asakusa (Tōbu line). Grab the World Heritage Pass.',
+  fuji:'🚌 About 2 h by direct highway bus from Shinjuku — reserve seats early.'};
+
+/* ================================================================
+   STATE & NAV
+================================================================ */
+const state = {age:null, comp:null, interests:[], days:null, scores:{}, ranked:[]};
+const $ = id => document.getElementById(id);
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo({top:0});
+}
+function restart(){
+  state.age=null; state.comp=null; state.interests=[]; state.days=null;
+  renderOptions(); renderChips(); $('intNext').disabled=true;
+  go('welcome');
+}
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+/* ================================================================
+   QUIZ RENDERING
+================================================================ */
+function optCard(o, key, next){
+  const d=document.createElement('button');
+  d.className='optcard'; d.type='button';
+  d.innerHTML=(o.tag?`<span class="tag">${o.tag}</span>`:'')+
+    `<span class="oemo">${o.emoji}</span><span class="olab">${o.label}</span>`+
+    (o.sub?`<div class="osub">${o.sub}</div>`:'');
+  d.onclick=()=>{
+    state[key]= key==='days'? o.n : o.id;
+    d.parentElement.querySelectorAll('.optcard').forEach(c=>c.classList.remove('sel'));
+    d.classList.add('sel');
+    setTimeout(next, 320);
+  };
+  return d;
+}
+function renderOptions(){
+  $('agegrid').replaceChildren(...AGES.map(o=>optCard(o,'age',()=>go('q-comp'))));
+  $('compgrid').replaceChildren(...COMPS.map(o=>optCard(o,'comp',()=>go('q-int'))));
+  $('daysgrid').replaceChildren(...DAYOPTS.map(o=>optCard(o,'days',showItinerary)));
+}
+
+function renderChips(){
+  const wrap=$('chipwrap'); wrap.replaceChildren();
+  INTERESTS.forEach(it=>{
+    const c=document.createElement('button');
+    c.className='chip'; c.type='button'; c.id='chip-'+it.id;
+    c.innerHTML=`${it.emoji} ${it.label}`;
+    c.onclick=()=>toggleInterest(it.id);
+    wrap.appendChild(c);
+  });
+  syncChips();
+}
+function toggleInterest(id){
+  const i=state.interests.indexOf(id);
+  if(i>=0){ state.interests.splice(i,1); }
+  else if(state.interests.length>=3){
+    $('chiparea').classList.remove('shake'); void $('chiparea').offsetWidth;
+    $('chiparea').classList.add('shake');
+    $('maxnote').classList.add('show');
+    setTimeout(()=>$('maxnote').classList.remove('show'),2000);
+    return;
+  } else { state.interests.push(id); }
+  syncChips();
+}
+function syncChips(){
+  INTERESTS.forEach(it=>{
+    const c=$('chip-'+it.id);
+    const idx=state.interests.indexOf(it.id);
+    c.classList.toggle('sel', idx>=0);
+    const old=c.querySelector('.badge'); if(old) old.remove();
+    if(idx>=0){
+      const b=document.createElement('span');
+      b.className='badge'; b.textContent=idx+1;
+      c.appendChild(b);
+    }
+  });
+  $('intNext').disabled = state.interests.length===0;
+}
+
+/* ================================================================
+   SCORING & RESULTS
+================================================================ */
+function scoreSpot(s){
+  let sc=0;
+  state.interests.forEach((intId,i)=>{
+    const w=[3,2,1][i];
+    sc += w * (s.tags[intId]||0);
+  });
+  if(s.ages.includes(state.age)) sc+=1;
+  if(s.comp.includes(state.comp)) sc+=1;
+  if(s.notFor && s.notFor.includes(state.comp)) sc-=2;
+  return sc;
+}
+function computeScores(){
+  state.scores={};
+  SPOTS.forEach(s=>state.scores[s.id]=scoreSpot(s));
+  state.ranked=[...SPOTS].sort((a,b)=>
+    (state.scores[b.id]*10+b.pop)-(state.scores[a.id]*10+a.pop));
+}
+function pct(s){
+  const sc=state.scores[s.id];
+  if(sc<=0) return null;
+  const max=Math.max(1,...Object.values(state.scores));
+  return Math.round(Math.max(62, 98-36*(1-sc/max)));
+}
+
+function detailHTML(s){
+  const info=SPOT_INFO[s.id]||{};
+  const gq=encodeURIComponent(info.gq||(s.name+' '+s.area+' Tokyo'));
+  const tagChips=Object.keys(s.tags).map(t=>{const it=INTERESTS.find(x=>x.id===t);return `<span class="ttag">${it.emoji} ${it.label}</span>`}).join('');
+  return `
+    <div class="spotdesc">${s.desc}</div>
+    <div class="infogrid">
+      <div class="inforow"><span class="ic">🕐</span><span><b>Hours:</b> ${info.hours||'See official site'}</span></div>
+      ${info.tel?`<div class="inforow"><span class="ic">☎️</span><span><b>Phone:</b> <a href="tel:${info.tel.replace(/[^0-9+]/g,'')}" onclick="event.stopPropagation()">${info.tel}</a></span></div>`:''}
+      <div class="inforow"><span class="ic">🧭</span><span><b>Nearby:</b> ${info.nearby||'—'}</span></div>
+    </div>
+    <a class="mapsbtn" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://www.google.com/maps/search/?api=1&query=${gq}">🗺️ Open in Google Maps</a>
+    <div class="tipbox">💡 <b>Insider tip:</b> ${s.tip}</div>
+    <div class="tinytags">${tagChips}<span class="ttag">🕐 Best: ${s.best}</span><span class="ttag">⏳ ${s.dur}</span></div>`;
+}
+
+function showResults(){
+  computeScores();
+  const p=PERSONAS[state.interests[0]];
+  const ageL=AGES.find(a=>a.id===state.age), compL=COMPS.find(c=>c.id===state.comp);
+  $('personaCard').innerHTML=`
+    <div class="plabel">YOUR TRAVELER TYPE</div>
+    <div class="pname">${p.emoji} ${p.name}</div>
+    <div class="pdesc">${p.desc}</div>
+    <div class="picksrow">
+      <span class="pickchip">${ageL.emoji} ${ageL.label}</span>
+      <span class="pickchip">${compL.emoji} ${compL.label}</span>
+      ${state.interests.map(i=>{const it=INTERESTS.find(x=>x.id===i);return `<span class="pickchip">${it.emoji} ${it.label}</span>`}).join('')}
+    </div>`;
+
+  // top 9, max 2 day trips
+  const shown=[]; let daytrips=0;
+  for(const s of state.ranked){
+    if(shown.length>=9) break;
+    if(s.zone==='daytrip'){ if(daytrips>=2) continue; daytrips++; }
+    shown.push(s);
+  }
+  const medals=['🥇','🥈','🥉'];
+  $('spotlist').innerHTML = shown.map((s,i)=>{
+    const g=ZONE_GRAD[s.zone], m=pct(s);
+    return `
+    <div class="spotcard" onclick="this.classList.toggle('open')">
+      <div class="photobox" style="background:linear-gradient(135deg,${g[0]},${g[1]})">
+        ${s.emoji}
+        <img src="img/${s.id}.jpg" alt="${s.name}" loading="lazy" onerror="this.remove()">
+        <span class="rk ${i<3?'gold':''}">${i<3?medals[i]:'#'+(i+1)}</span>
+        <span class="matchpill ${m?'':'pop'}">${m? m+'% match':'Popular'}</span>
+      </div>
+      <div class="spotmain">
+        <div class="spotinfo">
+          <div class="spotname">${s.name}</div>
+          <div class="spotmeta">📍 ${s.area} · ${s.station}</div>
+        </div>
+        <span class="chev">▼</span>
+      </div>
+      <div class="spotdetail">${detailHTML(s)}</div>
+    </div>`;
+  }).join('');
+  $('morenote').textContent=`…and ${SPOTS.length-shown.length} more spots considered for your itinerary`;
+  go('results');
+}
+
+/* ================================================================
+   ITINERARY BUILDER
+================================================================ */
+function poolScore(tpl){
+  const ids=[...new Set(tpl.slots.flatMap(sl=>sl.pick))];
+  return ids.map(id=>state.scores[id]).sort((a,b)=>b-a).slice(0,4).reduce((a,b)=>a+b,0)+1;
+}
+function resolveTpl(tpl, used){
+  const stops=[];
+  for(const sl of tpl.slots){
+    const cands=sl.pick.filter(id=>!used.has(id));
+    if(!cands.length) continue;
+    cands.sort((a,b)=>(state.scores[b]*10+spotById(b).pop)-(state.scores[a]*10+spotById(a).pop));
+    const spot=spotById(cands[0]);
+    used.add(spot.id);
+    stops.push({t:sl.t, spot});
+    if(stops.length>=5) break;
+  }
+  return {title:tpl.title, emoji:tpl.emoji, stops, endNote:tpl.endNote};
+}
+const spotById = id => SPOTS.find(s=>s.id===id);
+
+function buildItinerary(N){
+  const used=new Set();
+  if(N===1) return [resolveTpl(EXPRESS_TPL, used)];
+
+  const sc=state.scores;
+  const city=CITY_TPLS.map(t=>({t, kind:'city', sc:poolScore(t)}));
+
+  // special days
+  const magicTargets=['disney','harrypotter','ghibli'].sort((a,b)=>sc[b]-sc[a]);
+  const mt=magicTargets[0];
+  const magicTpl = mt==='disney'
+    ? {id:'magic',title:'Theme-Park Magic',emoji:'🏰',slots:[{t:'8:30',pick:['disney']}],endNote:'🎆 Stay for the night parade and fireworks.'}
+    : mt==='harrypotter'
+    ? {id:'magic',title:'Movie Magic Day',emoji:'🪄',slots:[{t:'10:00',pick:['harrypotter']},{t:'16:00',pick:['gyoen','tocho','goldengai']}],endNote:'🚇 Toshimaen → Shinjuku is a straight ride on the Ōedo line.'}
+    : {id:'magic',title:'Ghibli & Slow West Side',emoji:'🍃',slots:[{t:'10:00',pick:['ghibli']},{t:'14:00',pick:['shimokita','nakameguro','gyoen']},{t:'17:30',pick:['tocho','goldengai','shibuyasky']}],endNote:'🍃 Stroll Inokashira Park beside the museum before heading back.'};
+
+  const specials=[
+    {t:magicTpl, kind:'magic', sc:2.6*Math.max(0.1,sc[mt]) + (state.comp==='family'?3:0)},
+    {t:TAKAO_TPL, kind:'active', sc:2.3*Math.max(0.1,sc['takao'])},
+    ...['hakone','kamakura','nikko','fuji'].map(id=>({
+      kind:'daytrip', sc:2.5*Math.max(0.1,sc[id]),
+      t:{id, title:spotById(id).name.replace('Day Trip: ',''), emoji:spotById(id).emoji,
+         slots:[{t:'8:00',pick:[id]}], endNote:DAYTRIP_NOTES[id]}
+    })),
+  ];
+
+  const all=[...city,...specials].sort((a,b)=>b.sc-a.sc);
+  const minCity=Math.min(...city.map(c=>c.sc));
+  const caps={magic:1, active:1, daytrip: N>=6?2:1};
+  const counts={magic:0, active:0, daytrip:0};
+  const sel=[];
+  for(const e of all){
+    if(sel.length>=N) break;
+    if(e.kind!=='city'){
+      if(counts[e.kind]>=caps[e.kind]) continue;
+      // specials must genuinely match unless the stay is long
+      if(N<5 && e.sc < Math.max(6, minCity)) continue;
+      counts[e.kind]++;
+    }
+    sel.push(e);
+  }
+  // backfill if capped out
+  for(const e of all){
+    if(sel.length>=N) break;
+    if(!sel.includes(e) && (e.kind==='city' || counts[e.kind]<caps[e.kind]+1)) sel.push(e);
+  }
+  // long stays deserve at least one day trip
+  if(N>=5 && !sel.some(e=>e.kind==='daytrip')){
+    const bestDT=specials.filter(e=>e.kind==='daytrip').sort((a,b)=>b.sc-a.sc)[0];
+    sel[sel.length-1]=bestDT;
+  }
+
+  // order: city days (score desc, but classic east day first), magic, active, day trips
+  const order={city:0, magic:1, active:2, daytrip:3};
+  sel.sort((a,b)=> order[a.kind]-order[b.kind] || b.sc-a.sc);
+  const eastIdx=sel.findIndex(e=>e.t.id==='east');
+  if(eastIdx>0){ const [e]=sel.splice(eastIdx,1); sel.unshift(e); }
+
+  return sel.map(e=>resolveTpl(e.t, used));
+}
+
+function showItinerary(){
+  const N=state.days;
+  const days=buildItinerary(N);
+  const p=PERSONAS[state.interests[0]];
+  $('itinDays').textContent=`${N} ${N===1?'DAY':'DAYS'} IN TOKYO`;
+  $('itinTitle').textContent=`${p.emoji} ${p.name}'s Tokyo Plan`;
+  $('itinSub').textContent='Each day sticks to one area, so you spend time in the city — not on trains.';
+  $('dayslist').innerHTML = days.map((d,i)=>`
+    <div class="daycard">
+      <div class="dayhead">
+        <span class="daypill">Day ${i+1}</span>
+        <span class="daytitle">${d.emoji} ${d.title}</span>
+      </div>
+      <div class="tl">
+        ${d.stops.map((st,j)=>`
+        ${j>0?`<div class="tlgap"><span class="transpill">${transitBetween(d.stops[j-1].spot,st.spot)}</span></div>`:''}
+        <div class="tlrow">
+          <div class="tldot"></div>
+          <div class="tltime">${st.t}</div>
+          <div class="tlbody" onclick="openSpot('${st.spot.id}')" title="Tap for details">
+            <img class="tlthumb" src="img/${st.spot.id}.jpg" alt="" loading="lazy" onerror="this.remove()">
+            <div class="tltext">
+              <div class="tlname">${st.spot.emoji} ${st.spot.name}</div>
+              <div class="tlplan">${st.spot.area} · ${st.spot.plan}</div>
+            </div>
+            <span class="tlmore">›</span>
+          </div>
+        </div>`).join('')}
+      </div>
+      <div class="endnote">${d.endNote}</div>
+    </div>`).join('');
+  buildSlideshow(days);
+  state._days=days;
+  go('itinerary');
+}
+
+/* ================================================================
+   SLIDESHOW & SPOT MODAL
+================================================================ */
+function buildSlideshow(days){
+  const box=$('slideshow');
+  clearInterval(box._t);
+  const spots=[...new Map(days.flatMap(d=>d.stops).map(st=>[st.spot.id,st.spot])).values()];
+  box.innerHTML =
+    spots.map((s,i)=>`<img class="slide${i===0?' on':''}" data-cap="${s.emoji} ${s.name}" src="img/${s.id}.jpg" alt="${s.name}" onerror="this.remove()">`).join('')
+    +`<div class="slideshade"></div><div class="slidecap"></div>
+      <div class="slidedots">${spots.map((_,i)=>`<span${i===0?' class="on"':''}></span>`).join('')}</div>`;
+  const cap=box.querySelector('.slidecap');
+  cap.textContent=spots.length?spots[0].emoji+' '+spots[0].name:'';
+  let i=0;
+  box._t=setInterval(()=>{
+    const list=[...box.querySelectorAll('.slide')];
+    if(list.length<2) return;
+    list.forEach(el=>el.classList.remove('on'));
+    i=(i+1)%list.length;
+    list[i].classList.add('on');
+    cap.textContent=list[i].dataset.cap;
+    const dots=box.querySelectorAll('.slidedots span');
+    dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+  },3200);
+}
+
+function openSpot(id){
+  const s=spotById(id), g=ZONE_GRAD[s.zone];
+  $('modalcard').innerHTML=`
+    <button class="modalclose" onclick="closeSpot()">✕</button>
+    <div class="photobox" style="background:linear-gradient(135deg,${g[0]},${g[1]});height:180px">
+      ${s.emoji}
+      <img src="img/${s.id}.jpg" alt="${s.name}" onerror="this.remove()">
+    </div>
+    <div class="spotname" style="font-size:17.5px">${s.name}</div>
+    <div class="spotmeta">📍 ${s.area} · ${s.station} · Best: ${s.best}</div>
+    ${detailHTML(s)}`;
+  $('spotModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeSpot(){
+  $('spotModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ================================================================
+   COPY / SHARE
+================================================================ */
+function copyPlan(){
+  const p=PERSONAS[state.interests[0]];
+  let txt=`🗼 MY TOKYO PLAN — ${state.days} day${state.days>1?'s':''} (${p.name})\nMade with Tokyo Trip Finder\n`;
+  state._days.forEach((d,i)=>{
+    txt+=`\n■ Day ${i+1}: ${d.emoji} ${d.title}\n`;
+    d.stops.forEach((st,j)=>{
+      if(j>0) txt+=`      ↓ ${transitBetween(d.stops[j-1].spot,st.spot)}\n`;
+      txt+=`  ${st.t}  ${st.spot.name} (${st.spot.area}) — ${st.spot.plan}\n`;
+    });
+    txt+=`  ${d.endNote}\n`;
+  });
+  const done=()=>toast('Plan copied to clipboard ✅');
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));
+  } else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+  const ta=document.createElement('textarea');
+  ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); done(); }catch(e){ toast('Copy failed — try Print instead'); }
+  ta.remove();
+}
+
+/* ================================================================
+   PHOTO CREDITS (Wikimedia Commons, openly licensed)
+================================================================ */
+const PHOTO_CREDITS={
+ sensoji:{artist:'Akonnchiroll',license:'CC0',url:'https://commons.wikimedia.org/wiki/File:Sensoji_2023.jpg'},
+ skytree:{artist:'Kakidai',license:'CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg'},
+ shibuyax:{artist:'David Kernan',license:'CC BY 4.0',url:'https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg'},
+ shibuyasky:{artist:'Sakura Torch',license:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:SHIBUYA_SCRAMBLE_SQUARE_East_Tower.jpg'},
+ meiji:{artist:'Akonnchiroll',license:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Meiji_Jingu_2023-3.jpg'},
+ takeshita:{artist:'Syced',license:'CC0',url:'https://commons.wikimedia.org/wiki/File:Takeshita_Street.jpg'},
+ teamlab:{artist:'Sasa0403',license:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Photos_at_teamlab_planets_tokyo.jpg'},
+ borderless:{artist:'Domenico Convertini',license:'CC BY-SA 2.0',url:'https://commons.wikimedia.org/wiki/File:TeamLab_Borderless,_Odaiba,_Tokyo,_Japan_(49070645226).jpg'},
+ tsukiji:{artist:'Kakidai',license:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:2018_Tsukiji_fish_market.jpg'},
+ gyoen:{artist:'Kakidai',license:'CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Shinjuku_Gyoen_National_Garden_-_sakura_3.JPG'},
+ goldengai:{artist:'urbz',license:'CC BY 2.0',url:'https://commons.wikimedia.org/wiki/File:G2_Street_20090626_2.jpg'},
+ tocho:{artist:'Kakidai',license:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Tokyo_Metropolitan_Government_Building_2024.jpg'},
+ akiba:{artist:'Phineyes',license:'CC0',url:'https://commons.wikimedia.org/wiki/File:Sotokanda,_Akihabara_Electric_Town_at_night_20231114.png'},
+ nintendo:{artist:'Fotointheworld',license:'CC BY 4.0',url:'https://commons.wikimedia.org/wiki/File:Nintendo_TOKYO_2024.JPG'},
+ ghibli:{artist:'Fotointheworld',license:'CC BY 4.0',url:'https://commons.wikimedia.org/wiki/File:Ghibli_Museum_2024.JPG'},
+ ueno:{artist:'Bernard Gagnon',license:'CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Ueno_park.jpg'},
+ yanaka:{artist:'Joe Mabel',license:'CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Tokyo_-_Yanaka_143.jpg'},
+ ryogoku:{artist:'Steve Cadman',license:'CC BY-SA 2.0',url:'https://commons.wikimedia.org/wiki/File:Ryogoku_Great_Sumo_Hall.jpg'},
+ imperial:{artist:'Kakidai',license:'CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Seimon_Ishibashi.JPG'},
+ ginza:{artist:'Kakidai',license:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Ginza-WAKO_at_night.jpg'},
+ tower:{artist:'Akonnchiroll',license:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg'},
+ mori:{artist:'Daniel L. Lu (user:dllu)',license:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Tokyo_Tower_as_seen_from_Mori_Tower.jpg'},
+ odaiba:{artist:'Pelpinosas R. Justin James',license:'CC0',url:'https://commons.wikimedia.org/wiki/File:Life-Sized_Unicorn_Gundam_Statue.jpg'},
+ manyo:{artist:'Fred Cherrygarden',license:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Toyosu_Senkyaku_Banrai.jpg'},
+ shimokita:{artist:'Aw1805',license:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Shimokitazawa_Street_2015.jpg'},
+ nakameguro:{artist:'Aw1805',license:'CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Meguro_River_Spring_2014(2).jpg'},
+ harrypotter:{artist:'Asanagi',license:'CC0',url:'https://commons.wikimedia.org/wiki/File:Warner_Bros_Studio_Tour_Tokyo_2024-11-03.jpg'},
+ disney:{artist:'Okwhatev',license:'CC BY-SA 2.5',url:'https://commons.wikimedia.org/wiki/File:Tokyo_DisneySea_-_A_Walk_Along_Mount_Prometheus.jpg'},
+ takao:{artist:'Ans~jawiki',license:'CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Mount_Takao_20051023.jpg'},
+ hakone:{artist:'Aimaimyi',license:'CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Hakonejinja_-01.jpg'},
+ kamakura:{artist:'663highland',license:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:230128_Kamakura_Daibutsu_Japan04s3.jpg'},
+ nikko:{artist:'663highland',license:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:200801_Nikko_Tosho-gu_Nikko_Japan03s3.jpg'},
+ fuji:{artist:'reggiepen (Flickr)',license:'CC BY 2.0',url:'https://commons.wikimedia.org/wiki/File:Chuurei-tou_Fujiyoshida_17025277650_c59733d6ba_o.jpg'},
+};
+function renderCredits(){
+  const rows=SPOTS.filter(s=>PHOTO_CREDITS[s.id]).map(s=>{
+    const c=PHOTO_CREDITS[s.id];
+    return `<div>${s.name} — photo by <a href="${c.url}" target="_blank" rel="noopener">${c.artist}</a>, ${c.license}</div>`;
+  }).join('');
+  document.querySelectorAll('.creditbody').forEach(el=>el.innerHTML=rows);
+}
+
+/* crawlable spot directory + structured data for search engines */
+function renderSpotDir(){
+  $('spotdir').innerHTML = SPOTS.map(s=>
+    `<h3>${s.emoji} ${s.name}<span class="area">${s.area}</span></h3><p>${s.desc}</p>`).join('');
+  const base='https://mikurin39.github.io/tokyo-trip-finder/';
+  const ld={
+    "@context":"https://schema.org",
+    "@type":"ItemList",
+    "name":"33 Best Tokyo Spots for International Travelers",
+    "itemListElement":SPOTS.map((s,i)=>({
+      "@type":"ListItem","position":i+1,
+      "item":{"@type":"TouristAttraction","name":s.name,"description":s.desc,
+              "image":base+'img/'+s.id+'.jpg',
+              "address":{"@type":"PostalAddress","addressLocality":s.area,"addressCountry":"JP"}}
+    }))
+  };
+  const tag=document.createElement('script');
+  tag.type='application/ld+json';
+  tag.textContent=JSON.stringify(ld);
+  document.head.appendChild(tag);
+}
+
+/* init */
+renderOptions();
+renderChips();
+renderCredits();
+renderSpotDir();
+</script>
+</body>
+</html>
